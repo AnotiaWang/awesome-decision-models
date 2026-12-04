@@ -44,6 +44,7 @@ API-only models, oldest first. Open-weight models that their publishers also hos
 - [Parallel Decisions](https://docs.parallel.ai/decisions/decisions-quickstart) - Hosted decision API that gathers live web evidence and returns typed answers with probabilities and citations. Also available as [Decisions Fast on OpenRouter](https://openrouter.ai/parallel/decisions-fast).
 - [Gemini Decision 1](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/) - Google's hosted model for yes/no, choice, and rubric scoring over text, images, audio, video, or PDFs, with up to 1,000 questions on one input through the Gemini Decisions API
 - [Drex Max v1.2](https://console.nace.ai/docs/drex/reference/models) - Nace's hosted decision model for Choice, Score, and Noul over text, JSON, and images, available through its `/v1/systemone` API
+- [Decision Models](https://decisionmodels.io) - Hosted Jev-compatible `/v1/systemone` API for open-weight decision models, including `s1-fast`, `s1-pro`, and its own REAX 1.4: Noul, Choice, and Score questions over text (`s1-vision` adds one image), with an EU tier and a Global tier. Model list and prices: [`/v1/models`](https://api.decisionmodels.io/v1/models)
 
 ## Open Models
 
