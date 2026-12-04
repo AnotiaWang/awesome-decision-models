@@ -4,7 +4,7 @@
 
 **[English](README.md)** | **[简体中文](README_zh.md)** · [网页版](https://anotiawang.github.io/awesome-decision-models/?lang=zh)
 
-决策模型读入一段状态（文本、JSON，部分模型也支持图片），再加上答案事先声明好的问题，为每个答案返回一个概率，而不是生成文本。问题有三种形态：Noul（某个陈述为真的概率）、Choice（从你给的选项里选一个）和 Score（在有序量表上的等级）。TypeSafe AI 在 2026 年 9 月用 [Jev](https://docs.typesafe.ai/introduction) 和它的 `/v1/systemone` API 开创了这一类别，下面许多模型和运行时都接受同样的请求格式。
+决策模型读入状态（如文本、JSON 或多媒体）和预先定义好答案的问题，直接返回答案概率，不生成自由文本。常见题型有 Noul（是非判断）、Choice（从给定选项中选择）和 Score（按有序量表评分）。部分模型还返回目标框或原文片段等结构化结果。TypeSafe AI 于 2026 年 9 月推出 [Jev](https://docs.typesafe.ai/introduction) 和 `/v1/systemone` API，引入了 System One 模型。下列许多模型和运行时兼容这一请求格式。
 
 由社区维护，与任何模型厂商无隶属关系。欢迎 PR。
 
@@ -28,20 +28,22 @@
 
 只提供 API 的模型，按发布时间排序。厂商同时托管的开源权重模型（如 Clef、pplx-decider）放在[开源模型](#开源模型)。
 
-- [Jev](https://docs.typesafe.ai/introduction) - TypeSafe AI 的第一个 System One 模型，也是 `/v1/systemone` API 的源头：一次请求里对文本状态回答 Noul、Choice 和 Score 问题。密钥在[控制台](https://console.typesafe.ai/settings/keys)获取；也可以通过 Vercel AI Gateway、Cloudflare Workers AI 和 OpenRouter 调用。
+- [Jev](https://docs.typesafe.ai/models) - TypeSafe AI 的第一个 System One 模型。稳定版 `jev-1.14.0` 通过 `/v1/systemone` 接收文本、JSON 或图片，支持 Noul、Choice、Score，以及用于图像定位的 Box。可在[控制台](https://console.typesafe.ai/settings/keys)获取密钥，也可通过 Vercel AI Gateway、Cloudflare Workers AI 和 OpenRouter 调用。
   - [Playground](https://console.typesafe.ai/playground) · [控制台](https://console.typesafe.ai) · [GitHub](https://github.com/typesafe-ai) · [Workflow evals](https://evals.typesafe.ai) · [Cookbook](https://docs.typesafe.ai/llms.txt) · [模式](https://docs.typesafe.ai/patterns)
-  - [Jev 1.13 jaggedness](https://docs.typesafe.ai/model-jaggedness/jev-1.13) - 已知失败模式
+  - [模型局限性](https://docs.typesafe.ai/model-jaggedness) - 已知失败模式
   - 社区：[Discord](https://discord.gg/typesafe)（builder demo 在 [Show and Tell](https://discord.com/channels/1483217544214085663/1483217545040232493)）· [X @typesafeai](https://x.com/typesafeai)
-- [meraGPT Decider 1](https://meragpt.com/docs) - 托管决策模型（`state-decider-1`，别名 `sd-1`），通过 `/v1/systemone` 回答 Noul、Choice 和 Score，可用 TypeSafe SDK 调用；请求上限为 4,096 token，Choice 最多十个标签
-- [Trio-Spark](https://github.com/machinefi/trio-spark) - MachineFi 的托管决策模型，支持文本、图片和视频采样帧：通过 `/v1/systemone` 回答 Choice、Score 和 Noul，一次前向给出每个选项的概率。MachineFi 报告 v1.3 在 13 项公开数据集任务上为 90.9%，在测校准的十项任务上 ECE 为 0.019（[发布文章](https://machinefi.com/blog/trio-spark-v13-decisions)）；权重未开放
-- [Solar Decide](https://openrouter.ai/upstage/solar-decide) - Upstage 基于 Solar Mini 4 的决策模型，目前为 beta，512K 上下文，请求格式与 Jev 相同。[Solar Decide Flash](https://openrouter.ai/upstage/solar-decide-flash) 是低延迟版本。
-- [Span-01](https://www.respan.ai/blog/introducing-span-1) - Respan 面向 AI trace 的行为分类模型：对你用自然语言定义的每种行为（提示注入、幻觉、Agent 死循环等）判断为出现、未出现或无法观察。Span-01 及其 Lite 版已上架 [OpenRouter](https://openrouter.ai/respan/span-01)。
-- [d1](https://docs.liquid.ai/lfm/models/decision-models) - Liquid AI 的第一个决策模型，支持文本和图片，提供可用 TypeSafe SDK 调用的 `/v1/systemone` 端点，也上架了 [OpenRouter](https://openrouter.ai/liquid/d1)（目前仅文本）。发布文章：[blog](https://www.liquid.ai/blog/d1-decision-model)。未公开模型规模。
-- [OpenAI Decisions API](https://openai.com/index/devday-2026-recap) - 在 DevDay 2026 发布，2026 年 10 月起公开 beta：由 GPT-6 Luna 针对文本、JSON 或图片 state 回答 Noul、Choice 和 Score 问题，为每个选项给出概率，不生成文本。也以 GPT-6 Luna Decisions 上架 [OpenRouter](https://openrouter.ai/openai/gpt-6-luna-decisions)。
+- [meraGPT Decider 1.1](https://meragpt.com/docs/decider) - 兼容 TypeSafe SDK 的托管决策模型（`decider-1.1`，别名 `decider-1`），通过 `/v1/systemone` 对文本、JSON 或图片回答 Noul、Choice 和 Score，Choice 最多可用 255 个标签
+- [Trio-Spark](https://github.com/machinefi/trio-spark) - MachineFi 托管的 [v1.4 模型](https://machinefi.com/blog/trio-spark-v14-decisions)可对文本、单张图片或视频采样帧中的选项打分。其 `/v1/systemone` 兼容端点支持文本或单张图片上的 Noul、Choice 和 Score。
+- [Solar Decide](https://console.upstage.ai/docs/models/solar-decide) - Upstage 基于 Solar Mini 4 的决策模型，目前处于 beta，拥有 512K 上下文，请求格式与 Jev 相同。[Solar Decide Flash](https://openrouter.ai/upstage/solar-decide-flash) 是低延迟版本。
+- [Liquid d1](https://docs.liquid.ai/lfm/models/decision-models) - Liquid AI 托管的 d1.2 和 d1.2-ultra 通过 `/v1/systemone` 接收文本、图片和音频，支持类型化决策、内容提取与定位。[OpenRouter](https://openrouter.ai/liquid/d1.3-ultra) 还提供支持文本和图片的 d1.3-ultra。
+- [OpenAI Decisions API](https://developers.openai.com/api/docs/guides/decisions) - 已正式开放，通过 `/v1/decisions` 调用 GPT-6 Luna，对文本、JSON 或图片返回类型化的 Noul、Choice 和 Score 答案。也可通过 [OpenRouter](https://openrouter.ai/openai/gpt-6-luna-decisions) 调用。
 - [Mercury Decide](https://openrouter.ai/inception/mercury-decide) - Inception 的决策模型，OpenRouter 上有免费线路；Inception 称每秒最多可做 14 次决策。
 - [Tazo](https://tazolabs.com/) - Tazo Labs 的音频原生决策模型，面向实时语音 agent：直接读取通话音频，不经过转写，为你定义的每个选项（如回应、等待、让出话轮、附和、转人工）返回一个概率。API 需申请访问。文章：[Tazo vs Jev](https://tazolabs.com/blog/tazo-vs-jev-audio-decision-model)。
-- [Microsoft-Decision-1](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision) - Microsoft Foundry 的文本与 JSON 决策模型：在 Foundry 部署上通过 `/providers/microsoft/v1/systemone` 回答 Noul、Choice 和 Score，可用 Microsoft Entra ID 或 API key 认证。文档说明了部署步骤，并带一个工单分类示例。
+- [Microsoft-Decision-1.1](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision) - 已在 Microsoft Foundry 正式开放，通过 `/providers/microsoft/v1/systemone` 对文本、JSON 或图片回答 Noul、Choice 和 Score，支持 Microsoft Entra ID 或 API 密钥认证
 - [djev](https://djev.dev) - Maisa 的托管决策 API，支持文本和图片（是/否、choice、score），带在线 playground；API 位于 `api.djev.dev`。通过邀请或恢复密钥访问。开源实现：[Davipar/djev-dev](https://github.com/Davipar/djev-dev)。
+- [Parallel Decisions](https://docs.parallel.ai/decisions/decisions-quickstart) - 托管决策 API，检索实时网页证据并返回带概率和引用来源的类型化答案。也可通过 [OpenRouter 的 Decisions Fast](https://openrouter.ai/parallel/decisions-fast) 调用。
+- [Gemini Decision 1](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/) - Google 的托管决策模型，通过 Gemini Decisions API 对文本、图片、音频、视频或 PDF 回答是非、选择和量表评分问题，每份输入最多可附带 1,000 个问题
+- [Drex Max v1.2](https://console.nace.ai/docs/drex/reference/models) - Nace 的托管决策模型，通过 `/v1/systemone` API 对文本、JSON 和图片回答 Choice、Score 和 Noul
 
 ## 开源模型
 
@@ -49,17 +51,19 @@
 
 ### 公司与机构发布
 
-- [Clef](https://huggingface.co/Cloudflare/clef) - Cloudflare 基于 Qwen3.8-27B 后训练的 Apache-2.0 决策模型：Clef 可读文本、JSON、图片或视频，对所有问题的所有选项联合打分；Clef-flash 是更小更快的版本。两者都托管在 Workers AI 上，API 与 Jev 兼容。发布文章附 Jev Decision Index 成绩：[blog](https://blog.cloudflare.com/clef-decision-models)。
-- [pplx-decider-v1.1-27b](https://huggingface.co/perplexity-ai/pplx-decider-v1.1-27b) - Perplexity 基于 Qwen3.8-27B 微调的 Apache-2.0 多模态决策模型；v1.1 去掉了因果掩码并用更多数据训练，模型卡报告 Jev Decision Index 61.56，Jev 为 57.9。也可通过 [Perplexity Decisions API](https://docs.perplexity.ai/docs/decisions/quickstart) 和 [OpenRouter](https://openrouter.ai/perplexity/pplx-decider-v1.1-27b) 调用。
-- [Strands Decider 2B](https://github.com/strands-labs/strands-decider) - AWS Strands Labs 的决策模型：把 Qwen3.5-2B 的 LM head 换成约一百万参数的 pointer head 为每个选项打分，并加 rank-16 LoRA。权重、训练数据和脚本全部公开；[发布文章](https://strandsagents.com/blog/introducing-strands-decider)用它在 Strands Agent 调用工具前做检查。
-- [Nimble](https://github.com/bespokelabsai/nimble) - Bespoke Labs 用对比式筛选的合成数据对 Qwen3.5-9B 做的 9B LoRA 微调，附公开的 13 个数据集评测套件。Ollama 中名为 `nimble`。
+- [Clef](https://huggingface.co/Cloudflare/clef) - Cloudflare 以 Apache-2.0 发布的决策模型系列，对文本、JSON、图片或视频中的给定选项打分。Clef-flash 是较小的版本，[Clef-Omni](https://huggingface.co/Cloudflare/clef-omni) 增加音频支持。三个版本均可通过 [Workers AI](https://developers.cloudflare.com/changelog/post/2026-10-09-clef-omni-workers-ai/) 调用。
+- [Perplexity Decider v1.3](https://huggingface.co/perplexity-ai/pplx-decider-v1.3) - Apache-2.0 决策模型，支持文本和图片，并可通过 Locate 返回原文片段、字符偏移和置信度。完整版基于 Qwen3.8-27B，[Flash](https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.3) 基于 Qwen3.5-4B。可通过 [Perplexity](https://docs.perplexity.ai/docs/decisions/quickstart) 或 [OpenRouter](https://openrouter.ai/perplexity/pplx-decider-v1.3:free) 调用。
+- [Liquid d1 开放权重模型](https://huggingface.co/LiquidAI/d1-2B) - Liquid AI 按 LFM Open License 发布的本地决策模型。d1-2B 支持文本、图片和视频，[d1-Omni-2B](https://huggingface.co/LiquidAI/d1-Omni-2B) 增加音频支持，较小的 [d1-omni-600M](https://huggingface.co/LiquidAI/d1-omni-600M) 也支持图片和短音频。
+- [Span-02](https://huggingface.co/respanai/span-02) - Respan 基于 Gemma 4 26B-A4B 微调的 Apache-2.0 模型，可对文本、JSON 和图片回答类型化问题，提供可自托管的 `/v1/systemone` 引擎和[托管 API](https://www.respan.ai/docs/ai-gateway/modalities/decisions)
+- [Strands Decider](https://github.com/strands-labs/strands-decider) - AWS Strands Labs 以 Apache-2.0 发布的决策模型。[v2](https://strandsagents.com/blog/introducing-strands-decider-v2/) 基于 Gemma 4，覆盖 E2B 到 31B 五种尺寸，一次前向即可从选项 token 的分数中读出概率，并提供权重和可自托管的 `/v1/systemone` 服务。
+- [Nimble](https://github.com/bespokelabsai/nimble) - Bespoke Labs 的决策模型系列，包含开放权重的 27B [Nimble v4.1 Max](https://huggingface.co/bespokelabs/Nimble-v4-max/tree/v4.1)，以及在 Ollama 中名为 `nimble` 的早期 9B 文本模型
 - [Tev1](https://huggingface.co/togethercomputer/Tev1-4B-experimental) - Together AI 基于 Qwen3.5 的实验性监督微调模型（4B 和 0.8B），同时发布了[花 17 美元训练自己的决策模型](https://www.together.ai/blog/how-to-train-your-own-jev)的教程。Ollama 中名为 `tev1`。
-- [Laya](https://github.com/NandhaKishorM/laya) - Convai Innovations 的多语言非自回归决策模型：一次前向完成 Choice、Score 和 Noul，权重和 PyPI 包已公开，并按请求选择检查点
+- [Laya](https://github.com/NandhaKishorM/laya) - Convai Innovations 的开放权重多语言决策模型。Python 包的 Vega 引擎接收文本、图片、音频或视频，返回类型化概率、共形预测集和弃答标记。原有文本编码器也可使用。
 - [GLiNER2.5-Decide](https://huggingface.co/fastino/GLiNER2.5-Decide) - Fastino 基于 DeBERTa-v3-large 的 Apache-2.0 决策分类模型：调用方定义任务和标签，通过 `gliner2` 在 CPU 或 GPU 上一次前向返回概率，面向业务分类、路由与有序评分
 - [Standard One](https://huggingface.co/StandardThinking/StandardOne-8B) - Standard Thinking 基于 Ministral 3 的 Apache-2.0 决策模型（3B、8B），保留 Pixtral 视觉编码器：输入文本或图片，通过 `/v1/systemone` 返回选项概率，附合并权重、适配器、GGUF 和服务端代码
 - [OpenJev](https://huggingface.co/openjev/openjev) - 独立开放权重决策模型，一次前向为调用方定义的选项打分，附校准与服务端代码；权重采用 CC BY-NC 4.0，仅限非商业用途，辅助与服务端代码采用 Apache-2.0。与曾名为 OpenJev 的 SemIf 是不同项目。
 - [StartLux-Decision](https://github.com/StartLuxLabs/StartLux-Decision) - 原点星辉（StartLux）的类型化决策模型，含 0.8B 到 27B 五档稠密模型和一个 35B-A3B MoE，通过 `/v1/systemone` 读取最长 256K token 的文本、JSON 或图片；作者报告在 Decision Index 0.2.1 上得分 63.88，Jev 为 57.91。代码为 Apache-2.0，权重为 CC BY-NC 4.0。
-- [Decision 2.0](https://huggingface.co/collections/vllm-sr/decision-20-6ab7cf7bdfb506bf8269cb00) - vLLM Semantic Router 的 Apache-2.0 决策模型，规模从 0.6B 到 27B：一次前向回答同一输入上最多 64 个 Choice、Noul 和 Score 问题，可直接用 Transformers 加载
+- [Decision 2.0](https://huggingface.co/collections/vllm-sr/decision-20) - vLLM Semantic Router 的 Apache-2.0 决策模型，规模从 0.6B 到 27B：一次前向回答同一输入上最多 64 个 Choice、Noul 和 Score 问题，可直接用 Transformers 加载
 - [Intern-Decision](https://github.com/InternLM/Intern-Decision) - InternLM 基于 Qwen3.5 微调、冻结视觉塔的多模态决策模型（0.8B、2B、4B）：输入 state、可选图片以及 Choice、Score、Noul 问题，输出概率。附训练代码、两套推理后端、温度校准和 96 例分布校准 benchmark；权重在 [Hugging Face](https://huggingface.co/collections/internlm/intern-decision)。
 - [Security-One 27B](https://huggingface.co/superagent-ai/security-one-27b) - Superagent 面向安全分诊的 Apache-2.0 决策模型，基于 AutoJev-27B（Qwen3.8-27B）微调：一次前向为提示注入、工具调用、代码变更和告警严重度等问题的候选项打分。发布文章：[blog](https://www.superagent.sh/blog/introducing-security-one)。
 - [Jeeves](https://github.com/PostHog/jeeves) - PostHog 的 9B Jev-like 模型（Qwen3.5-9B + LoRA + pointer head），用 CISPO 训练成先推理再决策，并配扩散草稿模型加速；在 JevBench 231 道公开题上报告 0.935，Jev 为 0.866。训练代码和数据均已公开。
@@ -71,9 +75,8 @@
 
 ### 社区模型
 
-- [Kev](https://github.com/jaredpalmer/kev) - Qwen3.5 决策模型（0.8B、4B、9B），可以自己训练和部署。一次前向完成 Choice、Score 和 Noul，权重和固定评测集已公开，本地服务实现 `/v1/systemone`。
+- [Kev](https://github.com/jaredpalmer/kev) - Apache-2.0 决策模型，一次前向完成 Choice、Score 和 Noul。[Kev 1.0](https://github.com/jaredpalmer/kev/releases/tag/kev-1.0) 提供 0.8B、4B、9B 的 Qwen3.5 检查点和 Qwen3.8-27B 检查点，附固定评测集和本地 `/v1/systemone` 服务。
 - [Lev](https://github.com/InterfazeAI/lev) - Interfaze 的开源 System One 模型：Qwen3.5-4B 加 LoRA，零输出 token，服务端兼容 `/v1/systemone`。作者在自己的评测里报告，13 个 S1Bench 子集的 macro 为 74.3，对照 Jev 为 76.1。权重：interfaze-ai/lev。独立项目，与 TypeSafe 无隶属关系。
-- [Von](https://github.com/wfzyx/von) - 本地非自回归 System One 模型，服务端兼容 `/v1/systemone`，带 Doom 演示：每步动作是一次前向
 - [NanoJev](https://github.com/TianyuCodings/NanoJev) - 0.6B 并行决策模型：输入状态和问题，一次前向给出完整分布，不解码文本。权重已公开，同一检查点可玩 ViZDoom、迷宫和贪吃蛇；作者自己的 ViZDoom Basic 划分上是 128/128，对照 Jev 为 56/128。
 - [jevlike](https://github.com/vinnylarouge/jevlike) - 训练一个小的单次 scorer：上下文 + N 个文本选项 → 每个选项一个概率。含 Doom / 国际象棋视觉 demo，以及 Wikispeedia 下一跳例子。明确*不是* TypeSafe 架构或 RLCD 的复现。
 - [decider](https://github.com/Mapika/decider) - 基于 Qwen3.5-2B 的微调：一次前向就给出类型化决策和校准概率
@@ -84,11 +87,11 @@
 - [jevos](https://github.com/feder-cr/jev) - 1B 决策模型，面向纯 CPU 笔记本：把 MiniCPM5 裁剪到 17 层并接一个单 logit 输出头，GGUF q4_k_m 量化后 619 MB，跑在 llama.cpp 上不需要 GPU，短请求约 54 ms。只支持 Jev `/v1/systemone` 协议里的 Noul（是/否）问题，Choice 和 Score 会返回 422。
 - [WebJev](https://github.com/lexmount/WebJev) - 浏览器 agent 决策模型，接口与 Jev 兼容：基于 Qwen3.5-35B-A3B 微调，在 Jev Ultrafast 循环中选择下一步操作和目标元素，提供兼容 `/v1/systemone` 的服务。在 125 个由确定性判据评分的真实网站任务上，同一 agent 中完成率为 38.5%，Jev 1.13 为 16.7%。公开 Apache-2.0 权重、训练数据、训练方法和演示应用。
 - [Vev](https://github.com/Xiaooolong/vev) - 支持视觉输入的 Jev 开源实现，基于 Qwen3.5 4B / 9B 微调。截图、照片可以直接放进 state，Choice、Score、Noul 结合文本与图像作答，概率直接从标签 token 上读出，不生成文本。提供兼容 `/v1/systemone` 的服务，代码与权重开源，权重仅限非商用。
-- [JEV-27B](https://huggingface.co/autotrust/JEV-27B) - AutoTrust 以 Jev 1.13 为教师、在 Qwen3.8-27B 上蒸馏的 Apache-2.0 模型；同一个 vLLM 引擎既提供决策，也提供未改动的 Qwen 用于普通生成。作者自测六个公开决策 benchmark 平均 84.07，Jev 为 83.85。较小版本：[JEV-9B](https://huggingface.co/autotrust/JEV-9B)。
+- [AutoTrust Decider Pro 27B](https://huggingface.co/autotrust/AutoTrust-Decider-Pro-27B) - 以 Jev 1.13 为教师、在 Qwen3.8-27B 上蒸馏的 Apache-2.0 模型。同一个 vLLM 引擎可提供类型化决策，也可用未改动的 Qwen 主干生成文本。较小版本为 [AutoTrust Decider Mini 9B](https://huggingface.co/autotrust/AutoTrust-Decider-Mini-9B)。
 - [Winnow](https://huggingface.co/EldanRing/Winnow-12B) - 面向类型化决策的 Apache-2.0 Gemma 4 微调（12B 和 E4B），基于 llama.cpp 的服务同时提供 `/v1/systemone` 和 `/v1/chat/completions`。
 - [JevK5](https://github.com/allebee/jevk5) - 基于 Qwen3.5 的 Apache-2.0 决策模型（2B、4B、9B），提供 `/v1/systemone` 服务，并有可在 CPU 和 GPU 上用 llama.cpp 运行的 GGUF 版本
 - [JevAlt](https://mertkayacs.github.io/jevalt/) - Mert Kaya 的开源 4B 决策模型（英语 Deem-4B、土耳其语 Karar-4B、德语 Wähler-4B），附 GGUF 构建；`jevalt serve` 提供 `/v1/systemone`。Q4_K_M 在笔记本 CPU 上约占用 3 GB 内存。独立项目。
-- [TurinTech compressed decision models](https://huggingface.co/collections/turintech/compressed-decision-models-6accea74eb7016a886f25fdb) - Clef、Perplexity Decider、Kev 和 d3 的 GGUF 转换版本，可在本地通过 llama.cpp 推理，模型卡说明了质量取舍
+- [TurinTech compressed decision models](https://huggingface.co/collections/turintech/compressed-decision-models) - Clef、Perplexity Decider、Kev 和 d3 的 GGUF 转换版本，可在本地通过 llama.cpp 推理，模型卡说明了质量取舍
 - [reflex](https://github.com/kshetrajna12/reflex) - 基于冻结 Qwen3.5-4B 的小型决策模型：单个 `/v1/systemone` 端点，一次前向约 200 ms 作答，并在 JevBench 公开题上与 Jev 对比
 - [imajev](https://huggingface.co/mohit67890/imajev-4b) - 基于 Qwen3.5-4B 的 Apache-2.0 4B LoRA，用于针对照片的决策：把照片和你的记录核对，或比较两张照片；训练了 `unknown` 概率，应用可以停下而不是瞎猜。请求格式为 Jev 的格式外加 `images`，可用 MLX 或 PyTorch 运行。
 - [NeoHorse-Jev-4B](https://huggingface.co/TokenRhythm/NeoHorse-Jev-4B) - TokenRhythm 基于 NeoHorse-1-4B 的 Apache-2.0 4B 决策模型：输入文本或单张图片加文本，只做 prefill 推理，提供 `/v1/systemone` 服务
@@ -116,36 +119,36 @@
 
 运行决策模型的服务端、网关与原生运行时。
 
-- [Ollama](https://ollama.com/blog/ollama-now-supports-jev-style-decision-models) - 从 0.35 起在本地提供 `/v1/systemone`；模型库里首批决策模型是 `nimble` 和 `tev1`。
+- [Ollama](https://ollama.com/blog/ollama-now-supports-jev-style-decision-models) - 在本地提供 `/v1/systemone`，可运行[决策模型库](https://ollama.com/search?c=decision)中的 `nimble`、`tev1`、`laya` 和 `d1-omni` 等模型
 - [llama.cpp](https://huggingface.co/blog/ggml-org/decision-models-in-llamacpp) - `llama-server` 通过 `/v1/systemone` 提供 Laya、Kev-4B、OpenJev、Clef 等决策模型，支持图片 state，router 模式可按需加载多个模型
-- [SGLang](https://docs.sglang.io/docs/supported-models/decision_models) - 原生 `/v1/decisions` 和 `/v1/systemone` 端点，从经过验证的对话模型的下一 token 分数读出选项概率，无需专门的 checkpoint
+- [SGLang](https://docs.sglang.io/docs/supported-models/decision_models) - 通过 `/v1/decisions` 从对话模型的下一 token 分数中读取选项概率，也能通过 `/v1/systemone` 部署 Clef、Kev 和 Perplexity Decider 等原生决策模型
 - [vLLM Jev](https://github.com/mode-io/vllm-jev) - 在 Linux 和 Apple Silicon 上用 vLLM 原生部署决策模型，支持 Valen 的图片与视频问题
 - [Flide](https://github.com/OmniJev/Flide) - OmniJev 团队的开源决策模型推理引擎。它在一次前向中把同一个 state 分叉给全部问题，每个答案都与单独提问时一致，并通过 `/v1/systemone` 提供 OneJev、Qwen3.5 和 Gemma 4。`pip install flide`。
 - [openjev](https://github.com/razorback16/openjev) - 兼容 Jev 的开源 System One 服务端，运行在 DiffusionGemma 26B-A4B 及其他后端上：提供 `/v1/systemone` 和 OpenAI Decisions API 形态的接口，可用 Docker/vLLM 或 MLX，并通过 Codiv 提供免费托管线路。与 Hugging Face 上同名的 OpenJev 权重项目不是同一个项目。独立项目，与 TypeSafe 无隶属关系。
 - [Unsloth](https://unsloth.ai/docs/models/decision-laya) - Unsloth 桌面应用可在 macOS、Windows 和 Linux 本地通过兼容 TypeSafe 的 `/v1/systemone` API 提供 Laya 和 Clef
-- [Ollaya](https://github.com/ollaya-dev/ollaya) - 面向决策模型的 Ollama 式运行时：拉取并运行开源 encoder 与 decoder 模型（Laya、Von、Kev、Decider、Nimble、Winnow 等），沿用各作者的校准，对外提供 `/v1/systemone`；官方 TypeSafe Python SDK 无需修改即可连接。官网：[ollaya.dev](https://ollaya.dev)。
+- [Ollaya](https://github.com/ollaya-dev/ollaya) - 面向决策模型的 Ollama 式运行时：拉取并运行开源 encoder 与 decoder 模型（Laya、Kev、Decider、Nimble、Winnow 等），沿用各作者的校准，对外提供 `/v1/systemone`；官方 TypeSafe Python SDK 无需修改即可连接。官网：[ollaya.dev](https://ollaya.dev)。
 - [Laya-MLX](https://github.com/mizorewww/laya-mlx) - 面向 Apple Silicon 的独立 Laya 原生 MLX 移植：本地完成 Choice、Score 和 Noul，无文本生成或云 API，沿用上游问题格式与校准，附公开的移植一致性检查和性能测量
 - [Laya-CoreML](https://github.com/mizorewww/laya-coreml) - Laya-MLX 作者的 Laya Core ML 与神经引擎移植，附移植一致性验证和可复现的速度、能耗测试；M3 Max 上短决策约 5 ms
 - [laya.cpp](https://github.com/lkarlslund/laya.cpp) - 基于 ggml 的 Laya 原生 C++ 推理，支持 CUDA、Vulkan 和 Core ML 后端，附自动批处理的 Jev 兼容 HTTP 服务和预编译二进制
 - [sys1](https://github.com/alvarobartt/sys1) - 基于 candle 的 Rust 服务端，自托管 Laya 等开源决策模型，提供 System One 兼容 API、按 token 动态批处理，支持 CPU、Metal 和 CUDA
 - [OpenRouter 决策模型](https://openrouter.ai/models?output_modalities=decisions) - OpenRouter alpha 版 Decisions API 上多家发布方的决策模型；chat completions SDK 无法调用该 API。使用指南以 Agent skill 形式提供：[openrouter-decisions](https://openrouter.ai/skills/openrouter-decisions)。
-- [Vercel AI Gateway](https://vercel.com/ai-gateway/models/jev) - 以 `typesafe-ai/jev` 托管 Jev
+- [Vercel AI Gateway](https://vercel.com/ai-gateway/models/typesafe-ai/jev) - 以 `typesafe-ai/jev` 托管 Jev
 - [Jev Agent](https://jev-agent.com/api-access) - 非官方托管网关，提供 Jev 模型 API 及另外 12 个决策模型：`/api/v1/systemone` 与 TypeSafe 官方请求格式一致，`/api/v1/decisions` 接受 OpenAI Decisions API 请求，`/api/v1/classify` 运行 8 套公开的 Jev 规则集；另有 MCP 服务器和免密钥 playground，每月 5 个免费额度。独立网站，与 TypeSafe AI 无关联。
-- [Umpirix](https://github.com/caelum0x/umpirix) - 可自托管的 Apache-2.0 类型化决策服务端，内置自有推理引擎（CPU 专用 int8 ONNX embedding 分类器，附词法回退，启动无需 API key 或数据库），对外提供 `/v1/systemone`。与 TypeSafe 的 System One API 线级兼容：官方 `typesafe-sdk` 和 `@typesafe-ai/sdk` 只需设置 `TYPESAFE_BASE_URL` 即可无修改连接。另提供 MCP 服务器（choice/score/noul/decide）和无需服务端的 CLI 分类器。曾用名 OpenJev；独立项目，与 TypeSafe AI 无关联。
+- [Umpirix](https://rithub.dev/caelum0x/umpirix) - 可自托管的 Apache-2.0 决策服务，内置在 CPU 上运行的 ONNX 分类器，提供兼容 Jev 的 `/v1/systemone` API、MCP 服务和独立的分类 CLI
 - [stuntd](https://github.com/bladedevoff/stuntd) - 基于开放 Laya 模型的本地代理，实现 Jev System One API；记录来自 Jev 上游的 Choice、Score 和 Noul 答案，为每个问题训练一个决策头，并以校准过的置信度阈值提供服务，低于阈值时回退到上游
 - [Bud Decision Studio](https://github.com/BudEcosystem/Bud-Decision-Studio) - 来自 Bud Ecosystem 的开源跨平台桌面运行时与 Playground，可在本地运行、评测、管理和训练 Jev 风格决策模型，并提供 `/v1/systemone` API。支持 10+ 个决策模型。
 
 ## SDK 与客户端
 
-调用 `/v1/systemone` API 的客户端，官方在前。大多数是为 TypeSafe 托管的 Jev 编写的；官方 TypeSafe SDK 也能连接 Ollaya、Liquid d1 等兼容服务。除非另行说明，社区包与任何厂商都无隶属关系。
+调用 `/v1/systemone` API 的客户端，官方在前。大多数是为 TypeSafe 托管的 Jev 编写的；官方 TypeSafe SDK 也能连接 Ollaya、Liquid d1 API 等兼容服务。除非另行说明，社区包与任何厂商都无隶属关系。
 
 - [Python SDK](https://github.com/typesafe-ai/typesafe-sdk-python) - 官方客户端。`pip install typesafe-sdk`。文档：[Python SDK](https://docs.typesafe.ai/sdk/python)。社区包 [typesafe-ai](https://pypi.org/project/typesafe-ai/) 是为防占名而注册的重定向包；请直接安装 `typesafe-sdk`。
 - [JavaScript / TypeScript SDK](https://github.com/typesafe-ai/typesafe-sdk-js) - 官方客户端。`npm install @typesafe-ai/sdk`。文档：[JavaScript SDK](https://docs.typesafe.ai/sdk/javascript)。
 - [System One adapter（Python）](https://github.com/typesafe-ai/system-one-adapter-python) - 官方提供的 `TypeSafeClient` 替身，后端走 LLM API，方便用同一套问题对比 Jev 与聊天模型。`pip install system-one-adapter`。
-- [Vercel AI SDK provider](https://ai-sdk.dev/providers/ai-sdk-providers/typesafe-ai) - `@ai-sdk/typesafe-ai` + `experimental_evaluate`。可用 `typeSafeAi.evaluationModel('jev-latest')`，或 Gateway id `typesafe-ai/jev`。
+- [Vercel AI SDK provider](https://ai-sdk.dev/providers/ai-sdk-providers/typesafe-ai) - 使用 `@ai-sdk/typesafe-ai` 的 `typeSafeAi.decisionModel('jev-latest')` 配合 `experimental_decide` 调用。Gateway 模型 ID 为 `typesafe-ai/jev`。
 - [Pydantic AI](https://pydantic.dev/docs/ai/api/models/system_one) - `pydantic_ai.models.system_one` 可向任意 `/v1/systemone` 端点发送类型化问题，并有 TypeSafe Jev 及其他决策模型的 provider 文档
 - [Milvus Model](https://github.com/milvus-io/milvus-model) - 社区 Python 重排适配器，一次请求用 Jev Noul 判断候选文档，再按分数排序并保留原始文档索引
-- [Elixir SDK](https://github.com/nshkrdotcom/typesafe_sdk) - 社区 Hex 包 [`typesafe_sdk`](https://hex.pm/packages/typesafe_sdk)，支持 `system_one` 与模型列表。文档：[HexDocs](https://hexdocs.pm/typesafe_sdk)。
+- [Elixir SDK](https://github.com/nshkrdotcom/typesafe_sdk) - 社区 Hex 包 [`typesafe_sdk`](https://hex.pm/packages/typesafe_sdk)，支持 `system_one` 与模型列表。文档：[HexDocs](https://typesafe-sdk.hexdocs.pm/)。
 - [Jev（Elixir OTP）](https://github.com/dannote/jev) - Hex 包 [`jev`](https://hex.pm/packages/jev)：把 Jev 当成对等 GenServer，答案以消息到达再 pattern match，测试可以不碰网络
 - [Ruby SDK](https://github.com/joshmn/typesafe-sdk) - 社区 Ruby 3.1+ 客户端：Noul / Choice / Score、重试、模型列表、线程安全连接池。没有异步客户端。
 - [RubyLLM TypeSafe](https://github.com/kieranklaassen/ruby_llm-typesafe) - RubyLLM 2 的 TypeSafe provider，带离线模型元数据和类型化响应。
@@ -163,7 +166,7 @@
 - [Stumble/jev-go](https://github.com/Stumble/jev-go) - 非官方零依赖 Go SDK，支持 TypeSafe 直连和 Vercel AI Gateway，并提供类型化问题、重试、交互式 CLI 和可安装的 agent skill
 - [jevclient](https://github.com/AboveColin/jevclient) - 非官方异步 Python 客户端（`pip install jevclient`）。带 Noul / Choice / Score helper，与官方 `typesafe-sdk` 不是同一个包。
 - [LlamaIndex Jev](https://github.com/WiktorB2004/llama-index-jev) - 非官方 LlamaIndex 重排序（`JevRerank`）与路由（`JevSingleSelector` / `JevMultiSelector`），基于官方 Python SDK
-- [Swift SDK](https://github.com/ainame/swift-typesafe) - 非官方 Swift 6.4 客户端，对齐 Python SDK 0.6.0 API，含 Linux
+- [Swift SDK](https://github.com/ainame/swift-typesafe) - 非官方 Swift 客户端，跟进 Python SDK API，支持 Linux 和自定义类型的响应
 - [TypeSafe AI Swift SDK](https://github.com/alterhq/typesafe-sdk-swift) - 非官方零依赖 Swift 6 客户端，支持 Choice / Score / Noul、严格并发、可配置鉴权与重试，以及无网络测试
 - [System One Foundation Models](https://github.com/peterfriese/system-one-foundation-models) - 非官方 Swift 6 桥接库，将 Apple 的 `@Generable` 类型映射为 Noul、Choice 和 Score，支持托管 Jev、HTTP Laya 和设备端 Core ML Laya，并提供置信度路由
 - [discern](https://github.com/doeixd/discern) - 非官方 Effect 库：把 Choice / Noul / Score 答案变成带类型的模式匹配，`Uncertain` 是必须显式处理的分支，并支持可路由的 procedure；录制、回放、缓存与调用预算都做成 `DecisionModel` 中间件。不绑定供应商，通过 `@effect/ai-typesafe` 接入 Jev
@@ -263,7 +266,6 @@
 - [snake-jev](https://github.com/siroccomask/snake-jev) - 贪吃蛇：每局几百次类型化转向决策。
 - [Jev Guard](https://guard-jev.vercel.app) - 评论审核 playground。
 - [jev-fit](https://jev-fit.com) - 粘贴一个软件想法；Jev 在一次调用中回答一套固定的类型化问题，页面给出结论：普通代码、Jev 或推理型 LLM，并附概率。非官方，闭源，页面和 API 免费。
-- [Hollow Creek](https://hollow-creek-sigma.vercel.app) - 村庄 NPC 每个 tick *评判*你（做什么、对你什么感觉），而不是聊天。
 - [Jev mood demo](https://jev-demo.vercel.app) - 长时间对它好或坏，结构化 state 跟踪心情。
 - [Jev Room](https://jev-room.moe136231.chatgpt.site) - 一句话 → 六个房间设定。Jev 选，应用渲染。
 - [1 Million Emojis](https://chriswijnia.com/lab/emoji) - 一块人人实时共享的 1000 × 1000 emoji 画布；每一笔之后，Jev 用一次 Choice 选定旁边的一格及其 emoji（[源码](https://github.com/cwdx/1-million-emojis)）。
@@ -336,14 +338,15 @@
 ### 排行榜
 
 - [Jev Decision Index](https://huggingface.co/spaces/multimodalart/jev-decision-index) - Hugging Face Space 排行榜：用版本化 benchmark 套件对比 Jev 与开源决策模型，含校准指标和评测方法；开源模型推理耗时与 Jev 托管 HTTPS API 的延迟不可直接比较
-- [JevBench](https://github.com/fstandhartinger/jevbench) - MIT 协议的评测框架与排行榜：534 道英文决策题，分公开题和封存题，同时报告准确率、延迟和价格。讨论：[Show HN](https://news.ycombinator.com/item?id=49800574)。
+- [Artificial Analysis Decision Index](https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index) - 独立排行榜，对比决策模型与 LLM 在文档处理、工具调用、知识、推理和决策一致性上的表现，报告准确率、校准度、延迟和成本，并公开[评测方法](https://artificialanalysis.ai/methodology/decision-index)
+- [JevBench](https://github.com/fstandhartinger/jevbench) - MIT 协议的评测框架，包含公开及封存的英文决策题。[开放权重模型](https://benchmarkheaven.com/jev-models)和[托管 API](https://benchmarkheaven.com/jev-models/api)排行榜报告准确率、校准度、延迟和成本。
 - [Jevals.com](https://jevals.com/) - 独立评测：托管 Jev 与六个 LLM 回答同样的 Noul、Choice、Score 问题，按人工标签打分（PubMedQA、Banking77、HelpSteer2），每次决策的日志公开
 - [LangWatch Jev benchmark](https://langwatch.ai/compare/jev-benchmark) - 在 15 个决策任务上对比 Jev 与 7 个 1B 以下开源模型，附 95% 区间、延迟和数据污染检查
-- [Decision Models as Guardrails](https://dm-as-guardrails.raxitlabs.com) - raxIT Labs 的评测：29 个决策模型（Liquid d1-ultra 和 d1.1、Jev、Kev、Laya、Clef、Strands Deciders、Microsoft-Decision-1、Drex、Mercury Decide、Solar Decide、Span-02，以及 Perplexity 和 OpenAI Decisions API）与 Amazon Bedrock Guardrails 回答同样的 9,975 条带标签护栏检查，所有系统统一用 0.5 拦截阈值；报告平衡准确率及 95% 区间、每千次检查成本和逐条结果
+- [Decision Models as Guardrails](https://dm-as-guardrails.raxitlabs.com) - raxIT Labs 在 9,975 条带标签的检查上对比决策模型和专用护栏，对决策模型的概率使用 0.5 的拦截阈值，并报告平衡准确率及 95% 区间、每千次检查成本和逐条结果
 
-- [System 1 Decision Benchmark](https://github.com/etsabary/system-1-decision-benchmark) - 独立对比托管和本地决策模型及关闭推理的 LLM 参考模型，覆盖 1,342 道文本题，报告各类任务准确率、响应时间、成本和调用路径
+- [System 1 Decision Benchmark](https://github.com/etsabary/system-1-decision-benchmark) - 独立对比托管及本地决策模型与关闭推理的 LLM。[11 月 22 日的 v5 快照](https://etsabary.github.io/system-1-decision-benchmark/v5/report.html#nov22-update)保留了 43 类共 1,456 道文本题，并报告各类任务的准确率、延迟、成本和调用路径。
 - [Visual Decision Benchmark](https://github.com/etsabary/visual-decision-benchmark) - 独立对比决策模型在 20 类共 200 道图像决策题上的表现，报告准确率、延迟、成本和图像来源
-- [S1CogBench](https://github.com/dengzhe-hou/S1CogBench) - 在 24 个经典认知实验上评测 Jev 和四个开源决策模型（Laya、Intern-Decision、Nox、CLM），另有三个语言模型对照，把在任务中行动和预测留出被试的人类选择分开计分，附社区排行榜和 [arXiv 论文](https://arxiv.org/abs/2611.00911)
+- [S1CogBench](https://github.com/dengzhe-hou/S1CogBench) - 在 24 个认知实验上评测 Jev 和开放权重模型，分别衡量模型在任务中的行动表现和对留出被试选择的预测表现。附[当前结果](https://github.com/dengzhe-hou/S1CogBench/blob/main/docs/LATEST_RESULTS.md)和原始 [arXiv 论文](https://arxiv.org/abs/2611.00911)。
 
 ### 单项评测
 
@@ -366,7 +369,7 @@
 ### 评测工具
 
 - [JevalKit](https://github.com/Valen-Team/JevalKit) - Jev 风格决策模型开源评测工具：提供统一模型接口、预处理好的文本/图片/视频评测数据及[排行榜](https://huggingface.co/spaces/Valen-Team/JevalKit-Leaderboard)，区分完整评测、冒烟测试和导入的预测结果
-- [System One Playground](https://github.com/goodboybeau/system-one-playground) - 本地 Apple Silicon 决策模型工作台，可并排比较 Laya、Decider、Kev、Jev 等引擎，附公开数据集上的准确率与校准评测、输入截断诊断，以及延迟、内存和负载测试
+- [System One Playground](https://github.com/jeffclimbsbikes/system-one-playground) - 本地 Apple Silicon 决策模型工作台，可并排比较 Laya、Decider、Kev、Jev 等引擎，附公开数据集上的准确率与校准评测、输入截断诊断，以及延迟、内存和负载测试
 - [Jev DSPy Lab](https://github.com/jmanhype/jev-dspy-lab) - 非官方 DSPy 配套评测：录制并重放 TypeSafe 调用，测量校准、选择性风险、置信度弃权、延迟、token 和建模成本。
 - [jevcal](https://github.com/abhixhek/jevcal) - 非官方命令行工具：用你自己的标注数据按目标准确率为每个问题拟合置信度阈值，在留出集上验证，给出仍需回退到 LLM 的流量比例，并在 Jev 更新导致已锁定阈值失效时让 CI 失败
 - [jevals](https://github.com/openlayer-ai/jevals) - Openlayer 把 Agent 评测和护栏写成决策模型问题：一条 trace 的工具选择、依据性、相关性和注入检查在一次请求中完成，可用 Jev，也可在本地用 Kev、Laya 或 Eikos。`pip install jevals`。
@@ -383,6 +386,7 @@
 - [From Text Decisions to Pixels](https://arxiv.org/abs/2609.29283) - PixelJev：基于小型开源多模态模型的原生图像决策接口；64-shot 适配把 Pets 准确率从 60.13% 提升到 92.40%，但校准并不随准确率一起提升
 - [Chinese-Jev](https://arxiv.org/abs/2609.36965) - 面向中文的 encoder-only System One 模型：在 1000 万条样本上预训练，再分别针对医疗、法律、金融微调，并发布 CJ-Bench；作者报告通用领域准确率高于 Jev，速度快 20 倍
 - [Calibrated Decision Models for Autonomous Penetration-Testing Harnesses](https://arxiv.org/abs/2609.28940) - 探讨 Jev 与 Laya 在 LLM 渗透测试 Agent 中的位置：漏洞判定、严重度校正、Agent 剪枝和确认循环，并附一个探索性案例
+- [Decision Models as Rerankers](https://arxiv.org/abs/2611.35121) - 在 35 个测试集上对比 19 个决策模型和 9 个专用重排模型，比较逐段做 Noul 和每次查询做一次 Choice 两种方法。最佳决策模型配置的总体表现与领先商用重排模型相当，成本为其 20%–45%。
 
 ## 文章
 
@@ -405,11 +409,11 @@
 
 ## 相关
 
-- [awesome-jev-prompts](https://github.com/vicfei/awesome-jev-prompts) - 51 个经过实践检验的 Jev 问题设计模式，分 9 大类（含具身与多模态、反模式），含模板、阈值与失败模式；每条按四级验证政策标注来源。CC0，双语 EN/中文。
+- [awesome-jev-prompts](https://github.com/vicfei/awesome-jev-prompts) - CC0 中英双语 Jev 问题设计模式库，收录经过实践检验的模板、阈值和失败模式，并按验证级别标注来源
 - [awesome-ai-quant](https://github.com/vicfei/awesome-ai-quant) - AI 工程师进入量化金融的阅读地图：交易 Agent、LLM 因子挖掘、市场中的决策模型与表格基础模型，每条标注为什么 AI 工程师该关心。双语 EN/中文。
 - [MrJev/awesome-jev](https://github.com/MrJev/awesome-jev) - 另一份更严的列表（10 星门槛），[mrjev.com](https://mrjev.com/best-jev-tools/) 上有动手评测，记录每个工具发了什么、发到哪。
 - [Awesome TypeSafe Jev](https://github.com/AbdelStark/awesome-typesafe-jev) - 非官方、附源码链接的 Jev 入门与项目目录，包含类型化判断示例、社区项目卡片、独立评测链接及新贡献者入口
-- [laya.tools](https://laya.tools) - 非官方目录：收录约 950 个基于开源 Laya 模型的项目，来自 GitHub、npm、Hugging Face 和 X，可按平台和用途浏览，并附 Laya 与 Jev 对比。与 TypeSafe 和 ConvAI 无隶属关系
+- [laya.tools](https://laya.tools) - 基于开放权重 Laya 模型的非官方项目目录，可按平台和用途浏览，并附 Laya 与 Jev 的对比
 - [AgentPlugins JEV 目录](https://agentplugins-2v1.pages.dev/jev-plugins/) - 跨生态 JEV 插件与工具目录：收录 browser-use/jev-ultrafast、Laya、Kev、fast-jev-compaction 等，按 GitHub 星标排序，附[实用 JEV 教程](https://agentplugins-2v1.pages.dev/typesafe/)与 [Laya / Jev / Kev 对比](https://agentplugins-2v1.pages.dev/laya-vs-jev/)。与 TypeSafe 无隶属关系
 
 ## 贡献
