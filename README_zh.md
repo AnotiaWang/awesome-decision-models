@@ -44,6 +44,7 @@
 - [Parallel Decisions](https://docs.parallel.ai/decisions/decisions-quickstart) - 托管决策 API，检索实时网页证据并返回带概率和引用来源的类型化答案。也可通过 [OpenRouter 的 Decisions Fast](https://openrouter.ai/parallel/decisions-fast) 调用。
 - [Gemini Decision 1](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/) - Google 的托管决策模型，通过 Gemini Decisions API 对文本、图片、音频、视频或 PDF 回答是非、选择和量表评分问题，每份输入最多可附带 1,000 个问题
 - [Drex Max v1.2](https://console.nace.ai/docs/drex/reference/models) - Nace 的托管决策模型，通过 `/v1/systemone` API 对文本、JSON 和图片回答 Choice、Score 和 Noul
+- [Decision Models](https://decisionmodels.io) - 托管的、兼容 Jev 的 `/v1/systemone` API，提供开源权重决策模型，包括 `s1-fast`、`s1-pro` 和自家的 REAX 1.4：可对文本回答 Noul、Choice 和 Score 问题（`s1-vision` 另支持一张图片），分 EU 和 Global 两个档位。模型列表与价格：[`/v1/models`](https://api.decisionmodels.io/v1/models)
 
 ## 开源模型
 
