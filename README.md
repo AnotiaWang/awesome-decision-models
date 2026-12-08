@@ -347,7 +347,7 @@ Leaderboards first, then single-task studies and evaluation tooling. Most studie
 
 - [System 1 Decision Benchmark](https://github.com/etsabary/system-1-decision-benchmark) - Independent comparison of hosted and local decision models with LLMs run without reasoning. Its [November 22 v5 snapshot](https://etsabary.github.io/system-1-decision-benchmark/v5/report.html#nov22-update) covers 1,456 retained text questions across 43 categories, with per-category accuracy, latency, cost, and route details.
 - [Visual Decision Benchmark](https://github.com/etsabary/visual-decision-benchmark) - Independent comparison of decision models on 200 image-grounded questions across 20 categories, with accuracy, latency, cost, and image provenance
-- [S1CogBench](https://github.com/dengzhe-hou/S1CogBench) - Evaluates Jev and open models on 24 cognitive experiments, scoring actions in each task separately from predictions of held-out human choices. See the [current results](https://github.com/dengzhe-hou/S1CogBench/blob/main/docs/LATEST_RESULTS.md) and the original [arXiv paper](https://arxiv.org/abs/2611.00911).
+- [CogJev](https://github.com/dengzhe-hou/CogJev) - Evaluates Jev and open models on 24 cognitive experiments, scoring actions in each task separately from predictions of held-out human choices. See the [current results](https://github.com/dengzhe-hou/CogJev/blob/main/docs/LATEST_RESULTS.md) and the [arXiv paper](https://arxiv.org/abs/2611.00911).
 
 ### Studies
 

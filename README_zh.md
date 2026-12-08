@@ -347,7 +347,7 @@
 
 - [System 1 Decision Benchmark](https://github.com/etsabary/system-1-decision-benchmark) - 独立对比托管及本地决策模型与关闭推理的 LLM。[11 月 22 日的 v5 快照](https://etsabary.github.io/system-1-decision-benchmark/v5/report.html#nov22-update)保留了 43 类共 1,456 道文本题，并报告各类任务的准确率、延迟、成本和调用路径。
 - [Visual Decision Benchmark](https://github.com/etsabary/visual-decision-benchmark) - 独立对比决策模型在 20 类共 200 道图像决策题上的表现，报告准确率、延迟、成本和图像来源
-- [S1CogBench](https://github.com/dengzhe-hou/S1CogBench) - 在 24 个认知实验上评测 Jev 和开放权重模型，分别衡量模型在任务中的行动表现和对留出被试选择的预测表现。附[当前结果](https://github.com/dengzhe-hou/S1CogBench/blob/main/docs/LATEST_RESULTS.md)和原始 [arXiv 论文](https://arxiv.org/abs/2611.00911)。
+- [CogJev](https://github.com/dengzhe-hou/CogJev) - 在 24 个认知实验上评测 Jev 和开放权重模型，分别衡量模型在任务中的行动表现和对留出被试选择的预测表现。附[当前结果](https://github.com/dengzhe-hou/CogJev/blob/main/docs/LATEST_RESULTS.md)和[arXiv 论文](https://arxiv.org/abs/2611.00911)。
 
 ### 单项评测
 
