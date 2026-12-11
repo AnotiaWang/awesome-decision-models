@@ -45,6 +45,7 @@ API-only models, oldest first. Open-weight models that their publishers also hos
 - [Gemini Decision 1](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/) - Google's hosted model for yes/no, choice, and rubric scoring over text, images, audio, video, or PDFs, with up to 1,000 questions on one input through the Gemini Decisions API
 - [Drex Max v1.2](https://console.nace.ai/docs/drex/reference/models) - Nace's hosted decision model for Choice, Score, and Noul over text, JSON, and images, available through its `/v1/systemone` API
 - [Decision Models](https://decisionmodels.io) - Hosted Jev-compatible `/v1/systemone` API for open-weight decision models, including `s1-fast`, `s1-pro`, and its own REAX 1.4: Noul, Choice, and Score questions over text (`s1-vision` adds one image), with an EU tier and a Global tier. Model list and prices: [`/v1/models`](https://api.decisionmodels.io/v1/models)
+- [Inola Decider](https://inola.ai/docs/models/decider/) - Decision model that returns answer probabilities in a single forward pass, without text generation, and detects when the answer is absent from the input text. Free plan.
 
 ## Open Models
 
@@ -71,6 +72,7 @@ Open-weight models you can download and run. Scores are as reported by each proj
 - [Phocinae-Largha-150M-v1](https://github.com/Phocinae/Phocinae-Largha-150M-v1) - Phocinae's bilingual (English/Chinese) typed decision model built on mmBERT-small (144.3M params, Apache-2.0): one forward pass yields calibrated probabilities for Choice, Score and Noul, trained for option-order invariance, with a confidence gate that keeps low-risk decisions local. typed-decisions 0.906 (en, specialist: fitted on this dataset's train split) / 0.848 (zh, machine-translated cases); p50 21.0 ms on an RTX 5090 (fp16) and about 1.64 s per case on CPU; at τ=0.6, 55.0% of decisions resolve locally with 0 output tokens.
 - [VideoJev](https://github.com/MCG-NJU/VideoJev) - Open 4B and 35B-A3B System One models that score temporal candidates and answer options for video grounding and multiple-choice QA, answering multiple queries over one shared video prefix without text generation
 - [OpenThai-SystemOne](https://huggingface.co/iapp/OpenThai-SystemOne) - iApp / OpenThai's Apache-2.0 Thai and English System One 0.8B model: Choice, Score, and Noul in one pass, mirroring `POST /v1/systemone`, with a pip package and an Ollama build `iapp/openthai-systemone`. Independent open re-implementation; not affiliated with TypeSafe.
+- [Inola Decider Open](https://huggingface.co/inola-ai/Inola-Decider-Open) - Open-weight 3.8B decision model that returns calibrated answer probabilities in a single forward pass, without text generation. Apache-2.0.
 
 - [Saina Helm 2 and Omni](https://github.com/run-saina/saina) - Open-weight 0.8B decision models that score caller-defined answers in one shared forward pass: Helm 2 reads text, Omni adds images and short audio, and the server supports Jev-compatible `/v1/systemone` requests
 
