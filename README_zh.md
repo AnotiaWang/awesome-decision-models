@@ -345,6 +345,7 @@
 - [Jevals.com](https://jevals.com/) - 独立评测：托管 Jev 与六个 LLM 回答同样的 Noul、Choice、Score 问题，按人工标签打分（PubMedQA、Banking77、HelpSteer2），每次决策的日志公开
 - [LangWatch Jev benchmark](https://langwatch.ai/compare/jev-benchmark) - 在 15 个决策任务上对比 Jev 与 7 个 1B 以下开源模型，附 95% 区间、延迟和数据污染检查
 - [Decision Models as Guardrails](https://dm-as-guardrails.raxitlabs.com) - raxIT Labs 在 9,975 条带标签的检查上对比决策模型和专用护栏，对决策模型的概率使用 0.5 的拦截阈值，并报告平衡准确率及 95% 区间、每千次检查成本和逐条结果
+- [Decision Model Leaderboard](https://github.com/huytieu/decision-model-leaderboard) - 在 5 个公开数据集上（共 1,200 次调用）实时对比 SubQ Snap、Jev、Gemini Decision 和 GPT Decision 决策模型，报告准确率、Brier 分数和 ECE，并附决策模型目录、22 类任务的选型建议，以及命令行工具 `npx decision-model-leaderboard pick`
 
 - [System 1 Decision Benchmark](https://github.com/etsabary/system-1-decision-benchmark) - 独立对比托管及本地决策模型与关闭推理的 LLM。[11 月 22 日的 v5 快照](https://etsabary.github.io/system-1-decision-benchmark/v5/report.html#nov22-update)保留了 43 类共 1,456 道文本题，并报告各类任务的准确率、延迟、成本和调用路径。
 - [Visual Decision Benchmark](https://github.com/etsabary/visual-decision-benchmark) - 独立对比决策模型在 20 类共 200 道图像决策题上的表现，报告准确率、延迟、成本和图像来源
