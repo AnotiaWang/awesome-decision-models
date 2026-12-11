@@ -100,6 +100,7 @@
 - [Wald-4B](https://huggingface.co/org2ai/Wald-4B) - 基于 Qwen3.5-4B-Base 全量训练的 Apache-2.0 4B 解码器决策模型，可选思考模式，输出校准后的选项概率，附面向 CUDA GPU 的自托管 `/v1/systemone` 服务（[GitHub](https://github.com/org2AI/wald-4b)）
 - [Valen](https://github.com/Valen-Team/Valen) - Apache-2.0 多模态 System One 模型，最新为 Valen-Decision-1.5，共五个尺寸（0.8B 至 27B）：输入文本、图片和视频，输出候选项概率，`bbox` 问题在同一次前向中返回目标框。提供原生、ONNX 和 GGUF 权重、训练代码以及[免费 demo 和 API](https://valen-team.github.io/)。发布博文含 Jev Decision Index 成绩：[blog](https://valen-team.github.io/zh-Hans/news/valen-decision-1.5/)
 - [Dwight 4B](https://huggingface.co/zime-ai/dwight-4b) - Zime AI 的 Apache-2.0 销售通话决策模型，基于 Qwen3-4B-Instruct-2507 微调：yes/no、choice 或 0-10 score 问题只输出一个选项 token，并给出每个选项的概率；另有模式输出带原文引用的 JSON 洞察。可用 vLLM 自托管，社区提供 GGUF 版本；仅支持英文 B2B 通话
+- [DecisionGator](https://github.com/CarlFreeAiEngineer/DecisionGator) - 离线的是/否与多选一决策模型，以单个原生库（.so、.dll、.dylib）或 WebAssembly 发布，提供 Python、Java、JavaScript、C#、C、Rust 和 Go 接口；基于 4.35 亿参数的 DeBERTa-v3-large，权重为 8 位与 4 位整数，返回概率，无需服务器或网络
 
 ## 推理方法
 
