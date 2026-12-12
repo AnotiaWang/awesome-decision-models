@@ -139,6 +139,7 @@ Servers, gateways, and native runtimes for running decision models.
 - [Umpirix](https://rithub.dev/caelum0x/umpirix) - Self-hosted Apache-2.0 decision server with a CPU-based ONNX classifier, a Jev-compatible `/v1/systemone` API, an MCP server, and a standalone classification CLI
 - [stuntd](https://github.com/bladedevoff/stuntd) - Local proxy on the open Laya model that speaks the Jev System One API, records the app's Choice, Score and Noul answers from a Jev upstream, trains a per-question head, and serves it with a calibrated confidence threshold and fallback to the upstream
 - [Bud Decision Studio](https://github.com/BudEcosystem/Bud-Decision-Studio) - Open-source, cross-platform desktop runtime and playground from Bud Ecosystem for running, evaluating, managing, and training Jev-like decision models locally, with a `/v1/systemone` API. Supports 10+ decision models.
+- [decision-cascade](https://github.com/slavabars/decision-cascade) - Apache-2.0 Python server for self-hosted typed decisions: Noul, Choice, and Score over text, JSON, images, and video behind `/v1/systemone`, with a cheap→strong cascade, temperature calibration, and ECE/Brier tooling.
 
 ## SDKs & Clients
 
