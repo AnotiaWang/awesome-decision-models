@@ -139,6 +139,7 @@
 - [Umpirix](https://rithub.dev/caelum0x/umpirix) - 可自托管的 Apache-2.0 决策服务，内置在 CPU 上运行的 ONNX 分类器，提供兼容 Jev 的 `/v1/systemone` API、MCP 服务和独立的分类 CLI
 - [stuntd](https://github.com/bladedevoff/stuntd) - 基于开放 Laya 模型的本地代理，实现 Jev System One API；记录来自 Jev 上游的 Choice、Score 和 Noul 答案，为每个问题训练一个决策头，并以校准过的置信度阈值提供服务，低于阈值时回退到上游
 - [Bud Decision Studio](https://github.com/BudEcosystem/Bud-Decision-Studio) - 来自 Bud Ecosystem 的开源跨平台桌面运行时与 Playground，可在本地运行、评测、管理和训练 Jev 风格决策模型，并提供 `/v1/systemone` API。支持 10+ 个决策模型。
+- [decision-cascade](https://github.com/slavabars/decision-cascade) - Apache-2.0 本地决策引擎，通过 `/v1/systemone` 提供 Noul、Choice、Score，支持文本、JSON、图像和视频，内置 cheap→strong 级联、温度校准与 ECE/Brier 工具。
 
 ## SDK 与客户端
 
