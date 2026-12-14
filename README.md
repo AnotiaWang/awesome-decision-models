@@ -73,6 +73,8 @@ Open-weight models you can download and run. Scores are as reported by each proj
 - [OpenThai-SystemOne](https://huggingface.co/iapp/OpenThai-SystemOne) - iApp / OpenThai's Apache-2.0 Thai and English System One 0.8B model: Choice, Score, and Noul in one pass, mirroring `POST /v1/systemone`, with a pip package and an Ollama build `iapp/openthai-systemone`. Independent open re-implementation; not affiliated with TypeSafe.
 
 - [Saina Helm 2 and Omni](https://github.com/run-saina/saina) - Open-weight 0.8B decision models that score caller-defined answers in one shared forward pass: Helm 2 reads text, Omni adds images and short audio, and the server supports Jev-compatible `/v1/systemone` requests
+  
+- [General System One](https://github.com/bigai-nlco/GS1)  - GS1 is a family of fast, uncertainty-aware, open-source decision models developed by BIGAI (Beijing Institute for General Artificial Intelligence). It computes native probability distributions over variable candidate sets for agent routing, verification, extraction, and control.
 
 ### Community models
 
