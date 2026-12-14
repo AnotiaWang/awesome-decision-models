@@ -75,6 +75,8 @@ Open-weight models you can download and run. Scores are as reported by each proj
 - [Inola Decider Open](https://huggingface.co/inola-ai/Inola-Decider-Open) - Open-weight 3.8B decision model that returns calibrated answer probabilities in a single forward pass, without text generation. Apache-2.0.
 
 - [Saina Helm 2 and Omni](https://github.com/run-saina/saina) - Open-weight 0.8B decision models that score caller-defined answers in one shared forward pass: Helm 2 reads text, Omni adds images and short audio, and the server supports Jev-compatible `/v1/systemone` requests
+  
+- [General System One](https://github.com/bigai-nlco/GS1)  - GS1 is a family of fast, uncertainty-aware, open-source decision models developed by BIGAI (Beijing Institute for General Artificial Intelligence). It computes native probability distributions over variable candidate sets for agent routing, verification, extraction, and control. Weights on [Hugging Face](https://huggingface.co/collections/bigai/gs1).
 
 ### Community models
 

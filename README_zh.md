@@ -76,6 +76,8 @@
 
 - [Saina Helm 2 and Omni](https://github.com/run-saina/saina) - 开放权重的 0.8B 决策模型，在一次共享前向计算中为调用方定义的答案评分：Helm 2 处理文本，Omni 增加图像和短音频支持，服务端兼容 Jev 的 `/v1/systemone` 请求
 
+- [General System One](https://github.com/bigai-nlco/GS1)  -GS1 是 BIGAI（北京通用人工智能研究院）开发的一系列快速、对不确定性有感知的开源决策模型。它能够在针对可变的候选集合时，计算其上的原生概率分布，用于智能体的路由、验证、信息抽取与控制。模型权重发布在 [Hugging Face](https://huggingface.co/collections/bigai/gs1).
+
 ### 社区模型
 
 - [Kev](https://github.com/jaredpalmer/kev) - Apache-2.0 决策模型，一次前向完成 Choice、Score 和 Noul。[Kev 1.0](https://github.com/jaredpalmer/kev/releases/tag/kev-1.0) 提供 0.8B、4B、9B 的 Qwen3.5 检查点和 Qwen3.8-27B 检查点，附固定评测集和本地 `/v1/systemone` 服务。
