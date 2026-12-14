@@ -45,6 +45,7 @@
 - [Gemini Decision 1](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/) - Google 的托管决策模型，通过 Gemini Decisions API 对文本、图片、音频、视频或 PDF 回答是非、选择和量表评分问题，每份输入最多可附带 1,000 个问题
 - [Drex Max v1.2](https://console.nace.ai/docs/drex/reference/models) - Nace 的托管决策模型，通过 `/v1/systemone` API 对文本、JSON 和图片回答 Choice、Score 和 Noul
 - [Decision Models](https://decisionmodels.io) - 托管的、兼容 Jev 的 `/v1/systemone` API，提供开源权重决策模型，包括 `s1-fast`、`s1-pro` 和自家的 REAX 1.4：可对文本回答 Noul、Choice 和 Score 问题（`s1-vision` 另支持一张图片），分 EU 和 Global 两个档位。模型列表与价格：[`/v1/models`](https://api.decisionmodels.io/v1/models)
+- [Inola Decider](https://inola.ai/docs/models/decider/) - 决策模型：一次前向计算返回各答案的概率，无需生成文本，并能识别答案不在输入文本中的情况。提供免费套餐。
 
 ## 开源模型
 
@@ -71,6 +72,7 @@
 - [Phocinae-Largha-150M-v1](https://github.com/Phocinae/Phocinae-Largha-150M-v1) - Phocinae 基于 mmBERT-small 的中英双语类型化决策模型（144.3M 参数，Apache-2.0）：一次前向给出 Choice、Score、Noul 三类问题的校准概率，训练含选项顺序不变性，并以置信门把低风险决策留在本地。typed-decisions 0.906（en，specialist：本数据集 train 分割微调）/ 0.848（zh，机译用例）；p50 21.0 ms（RTX 5090，fp16），CPU 约 1.64 s/case；τ=0.6 时 55.0% 的决策本地完成（0 输出 token）。
 - [VideoJev](https://github.com/MCG-NJU/VideoJev) - 开源 4B 与 35B-A3B System One 模型，对时间候选和答案选项直接打分，将视频时序定位与多选问答统一为决策任务，并在共享视频前缀上一次前向处理多个问题，无需生成文本
 - [OpenThai-SystemOne](https://huggingface.co/iapp/OpenThai-SystemOne) - iApp / OpenThai 的 Apache-2.0 泰语与英语 System One 0.8B 模型：一次前向完成 Choice、Score 和 Noul，接口对应 `POST /v1/systemone`，附 pip 包和 Ollama 构建 `iapp/openthai-systemone`。独立的开源重实现，与 TypeSafe 无隶属关系。
+- [Inola Decider Open](https://huggingface.co/inola-ai/Inola-Decider-Open) - 开放权重的 3.8B 决策模型：一次前向计算返回经过校准的答案概率，无需生成文本。Apache-2.0。
 
 - [Saina Helm 2 and Omni](https://github.com/run-saina/saina) - 开放权重的 0.8B 决策模型，在一次共享前向计算中为调用方定义的答案评分：Helm 2 处理文本，Omni 增加图像和短音频支持，服务端兼容 Jev 的 `/v1/systemone` 请求
 
