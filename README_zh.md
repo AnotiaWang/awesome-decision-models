@@ -76,7 +76,7 @@
 
 - [Saina Helm 2 and Omni](https://github.com/run-saina/saina) - 开放权重的 0.8B 决策模型，在一次共享前向计算中为调用方定义的答案评分：Helm 2 处理文本，Omni 增加图像和短音频支持，服务端兼容 Jev 的 `/v1/systemone` 请求
 
-- [General System One](https://github.com/bigai-nlco/GS1)  -GS1 是 BIGAI（北京通用人工智能研究院）开发的一系列快速、对不确定性有感知的开源决策模型。它能够在针对可变的候选集合时，计算其上的原生概率分布，用于智能体的路由、验证、信息抽取与控制。模型权重发布在 [Hugging Face](https://huggingface.co/collections/bigai/gs1).
+- [General System One](https://github.com/bigai-nlco/GS1)  - GS1 是 BIGAI（北京通用人工智能研究院）开发的一系列快速、对不确定性有感知的开源决策模型。它能够在针对可变的候选集合时，计算其上的原生概率分布，用于智能体的路由、验证、信息抽取与控制。模型权重发布在 [Hugging Face](https://huggingface.co/collections/bigai/gs1).
 
 ### 社区模型
 
@@ -87,6 +87,7 @@
 - [decider](https://github.com/Mapika/decider) - 基于 Qwen3.5-2B 的微调：一次前向就给出类型化决策和校准概率
 - [RSI-Jev](https://github.com/Shanghua-Gao/RSI-Jev) - 由递归自我改进（RSI）的 AI 研究系统训练的 Jev-like 模型，公开每一次实验（包括失败的）。4B 和 27B（v6.1-VL），一次前向为 Choice、Score、Noul 的每个选项给出概率，可读文本或图片，可选 effort 档位（low、medium、high，或按问题自选深度的 auto），开放权重，提供兼容 `/v1/systemone` 的服务。
 - [jev-style](https://github.com/lawrence3699/jev-style) - 0.8B 决策模型（Qwen3.5 微调），`pip install "jev-style[torch]"`（Apple 芯片用 `[mlx]`）即可在本地运行（PyTorch、MLX，或配合单独编译的打分程序用 llama.cpp），提供兼容 `/v1/systemone` 的服务：一次前向回答 Choice、Score、Noul，并附带 MCP 服务和 Claude Code 守门钩子
+- [Gyra](https://github.com/Gowtham-R-2002/gyra) - 面向编程智能体框架的 421M 决策模型（Laya 微调，Apache-2.0），每次判断只需一次前向：shell 命令是否有破坏性、是否符合用户要求、是否执行成功，或网页、文件、工具输出中是否有试图劫持智能体的提示注入。附带少量规则和适用于 Claude Code 和 Codex 的守门钩子。权重：[RomanRG008/gyra](https://huggingface.co/RomanRG008/gyra)
 - [PlayJev](https://github.com/OmniJev/PlayJev) - Qwen3.5-0.8B-Base 微调后从 448 px 画面玩十款浏览器小游戏：每步一次前向，概率直接从选项字母上读出，不生成任何文本。权重和十款游戏的浏览器 demo 都已公开。
 - [OneJev](https://github.com/OmniJev/OneJev) - OmniJev 团队的开源多模态 System One 模型，四种尺寸（0.8B 到 27B）：对截图、照片、视频或文本提出 Choice、Score、Noul，一次前向为每个选项给出校准概率。权重在 Hugging Face。
 - [jevos](https://github.com/feder-cr/jev) - 1B 决策模型，面向纯 CPU 笔记本：把 MiniCPM5 裁剪到 17 层并接一个单 logit 输出头，GGUF q4_k_m 量化后 619 MB，跑在 llama.cpp 上不需要 GPU，短请求约 54 ms。只支持 Jev `/v1/systemone` 协议里的 Noul（是/否）问题，Choice 和 Score 会返回 422。
