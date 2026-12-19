@@ -43,7 +43,7 @@
 - [djev](https://djev.dev) - Maisa 的托管决策 API，支持文本和图片（是/否、choice、score），带在线 playground；API 位于 `api.djev.dev`。通过邀请或恢复密钥访问。开源实现：[Davipar/djev-dev](https://github.com/Davipar/djev-dev)。
 - [Parallel Decisions](https://docs.parallel.ai/decisions/decisions-quickstart) - 托管决策 API，检索实时网页证据并返回带概率和引用来源的类型化答案。也可通过 [OpenRouter 的 Decisions Fast](https://openrouter.ai/parallel/decisions-fast) 调用。
 - [Gemini Decision 1](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/) - Google 的托管决策模型，通过 Gemini Decisions API 对文本、图片、音频、视频或 PDF 回答是非、选择和量表评分问题，每份输入最多可附带 1,000 个问题
-- [Drex Max v1.2](https://console.nace.ai/docs/drex/reference/models) - Nace 的托管决策模型，通过 `/v1/systemone` API 对文本、JSON 和图片回答 Choice、Score 和 Noul
+- [Drex Max v2](https://console.nace.ai/docs/drex/reference/models) - Nace 的托管决策模型，通过 `/v1/systemone` API（模型名 `drex-max-v2` 或 `drex-latest`）对文本、JSON 和图片回答 Choice、Score 和 Noul
 - [Decision Models](https://decisionmodels.io) - 托管的、兼容 Jev 的 `/v1/systemone` API，提供开源权重决策模型，包括 `s1-fast`、`s1-pro` 和自家的 REAX 1.4：可对文本回答 Noul、Choice 和 Score 问题（`s1-vision` 另支持一张图片），分 EU 和 Global 两个档位。模型列表与价格：[`/v1/models`](https://api.decisionmodels.io/v1/models)
 - [Inola Decider](https://inola.ai/docs/models/decider/) - 决策模型：一次前向计算返回各答案的概率，无需生成文本，并能识别答案不在输入文本中的情况。提供免费套餐。
 
@@ -298,6 +298,11 @@
 把决策模型接到编程 Agent 与 MCP 客户端上的工具。
 
 - [TypeSafe agent skill](https://github.com/typesafe-ai/skills) - 官方技能包：原语、模式、如何组织 evaluation。Claude Code：`claude plugin marketplace add typesafe-ai/skills`，再 `claude plugin install typesafe@typesafe-ai`。其他 Agent：`npx skills add typesafe-ai/skills --skill typesafe-ai`。
+- [Nace hosted MCP](https://console.nace.ai/docs/developer-tools/hosted-mcp) - 官方远程 MCP 服务：`decide` 工具把状态和 Noul、Choice 或 Score 问题发给 Drex，为每个答案返回概率。`https://console.nace.ai/mcp` 提供 `decide`、`route` 和 `list_models`；`https://console.nace.ai/mcp/oauth` 另有文档解析与字段抽取。`decide` 需要 Nace API key 或登录
+- [nace-mcp](https://console.nace.ai/docs/developer-tools/mcp) - 官方本地 MCP 服务，支持 Claude Code、Cursor、Codex、Hermes 和 Pi，用 `uvx nace-mcp` 加 `NACE_API_KEY` 运行：对文本、JSON 或图片调用 Drex `decide`，另有文档任务
+- [Drex command gate for Claude Code](https://github.com/nace-ai/drex-agent-skills) - 官方 Claude Code 插件（`claude plugin install drex --marketplace nace-ai/drex-agent-skills --config gate=true`）：固定规则拦下明显危险的操作，只读调用直接放行，其余每条 shell 命令、写入或编辑由一次 Drex 请求判断；没有被要求的高风险调用变成权限确认，违反 `GUARDRAILS.md` 规则的调用被拒绝。同一个 gate 也可用于 Codex、OpenCode 和 OpenHands。说明：[Claude Code command gate](https://console.nace.ai/docs/integrations/claude-code-command-gate)
+- [drex-opencode](https://github.com/nace-ai/drex-opencode) - 官方 OpenCode 插件：模型在任务中途调用 `drex_decide` 工具获取类型化的 Drex 决策，并可选开启同一个 command gate，检查 `bash`、`write`、`edit`、`read` 和 `apply_patch` 调用
+- [drex-pi](https://github.com/nace-ai/drex-pi) - 官方 Pi 扩展（`pi install npm:@nace-ai/drex-pi`），为 Agent 提供 `drex_decide` 工具：输入状态和 Noul、Choice 或 Score 问题，为每个选项返回概率
 - [fast-jev-compaction](https://github.com/tamaratran/fast-jev-compaction) - Claude Code 插件 + npm 库：用 Jev 给工具调用打分并丢掉过时的，而不是把上下文摘要掉
 - [SkillRanker](https://github.com/Dicklesworthstone/skillranker) - Rust CLI：根据当前会话上下文，让 Jev 给下一步该用哪个 agent skill 排序，带 Claude Code hook
 - [langchain-skill-router](https://github.com/deyna256/langchain-skill-router) - LangChain deepagents 中间件，按轮路由 skill：Jev 从数百个 SKILL.md skill 中排序并核验本轮需要哪些，排序会拆分以适应 Jev 的调用上限，出错时回退到完整目录。判定器可替换。`pip install "langchain-skill-router[jev]"`。
