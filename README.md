@@ -383,6 +383,7 @@ Leaderboards first, then single-task studies and evaluation tooling. Most studie
 - [jevcal](https://github.com/abhixhek/jevcal) - Unofficial CLI that fits a per-question confidence threshold to a target accuracy on your own labeled data, verifies it on a held-out split, shows how much traffic still needs an LLM fallback, and fails CI when a Jev update breaks the locked thresholds
 - [jevals](https://github.com/openlayer-ai/jevals) - Openlayer's agent evals and guardrails as decision-model questions: tool choice, grounding, relevancy, and injection checks for a trace go out in one request, to Jev or locally to Kev, Laya, or Eikos. `pip install jevals`.
 - [s1kit](https://github.com/Eliot5566/s1kit) - Unofficial Python CLI that runs one YAML suite of labelled cases against any `/v1/systemone` server (Jev, Laya, Kev, llama.cpp, Ollama) side by side, picks a per-question confidence cutoff for a target precision, and routes cheapest-first with escalation below it.
+- [JevOss](https://github.com/mertkayacs/jevoss) - Unofficial evaluation toolkit for any `/v1/systemone` server (JevAlt, Kev, Laya, Intern-Decision or your own; `--endpoint` and `--api-key` for a remote one): accuracy and calibration on 16 suites, five probes that change a request in ways that should leave the answer alone, temperature and conformal calibration on your own labeled data, and paired bootstrap comparisons of two runs
 
 ## Papers
 
