@@ -81,6 +81,7 @@
 ### 社区模型
 
 - [Kev](https://github.com/jaredpalmer/kev) - Apache-2.0 决策模型，一次前向完成 Choice、Score 和 Noul。[Kev 1.0](https://github.com/jaredpalmer/kev/releases/tag/kev-1.0) 提供 0.8B、4B、9B 的 Qwen3.5 检查点和 Qwen3.8-27B 检查点，附固定评测集和本地 `/v1/systemone` 服务。
+- [Open Spark Jev](https://github.com/abhishek085/open-spark-jev) - 独立的 Apache-2.0 本地决策模型（`spark-s1`，基于 Qwen3.5-4B），面向 NVIDIA DGX Spark：一次前向完成 Choice、Score 和 Noul，提供 NVFP4 与 GGUF 构建、校准和 JevBench 结果（v6 Intelligence 83.1）。与 TypeSafe 无隶属关系。权重见 [Hugging Face](https://huggingface.co/abhishek085/spark-s1-4b-v6)。
 - [Lev](https://github.com/InterfazeAI/lev) - Interfaze 的开源 System One 模型：Qwen3.5-4B 加 LoRA，零输出 token，服务端兼容 `/v1/systemone`。作者在自己的评测里报告，13 个 S1Bench 子集的 macro 为 74.3，对照 Jev 为 76.1。权重：interfaze-ai/lev。独立项目，与 TypeSafe 无隶属关系。
 - [NanoJev](https://github.com/TianyuCodings/NanoJev) - 0.6B 并行决策模型：输入状态和问题，一次前向给出完整分布，不解码文本。权重已公开，同一检查点可玩 ViZDoom、迷宫和贪吃蛇；作者自己的 ViZDoom Basic 划分上是 128/128，对照 Jev 为 56/128。
 - [jevlike](https://github.com/vinnylarouge/jevlike) - 训练一个小的单次 scorer：上下文 + N 个文本选项 → 每个选项一个概率。含 Doom / 国际象棋视觉 demo，以及 Wikispeedia 下一跳例子。明确*不是* TypeSafe 架构或 RLCD 的复现。
