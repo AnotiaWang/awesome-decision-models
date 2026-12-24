@@ -39,6 +39,7 @@
 - [OpenAI Decisions API](https://developers.openai.com/api/docs/guides/decisions) - 已正式开放，通过 `/v1/decisions` 调用 GPT-6 Luna，对文本、JSON 或图片返回类型化的 Noul、Choice 和 Score 答案。也可通过 [OpenRouter](https://openrouter.ai/openai/gpt-6-luna-decisions) 调用。
 - [Mercury Decide](https://openrouter.ai/inception/mercury-decide) - Inception 的决策模型，OpenRouter 上有免费线路；Inception 称每秒最多可做 14 次决策。
 - [Tazo](https://tazolabs.com/) - Tazo Labs 的音频原生决策模型，面向实时语音 agent：直接读取通话音频，不经过转写，为你定义的每个选项（如回应、等待、让出话轮、附和、转人工）返回一个概率。API 需申请访问。文章：[Tazo vs Jev](https://tazolabs.com/blog/tazo-vs-jev-audio-decision-model)。
+- [Kettei](https://docs.sqwish.ai/guides/models-and-fallback) - Sqwish Labs 的托管决策模型 `kettei-fat`、`kettei-chub` 和 `kettei-core`，通过 `/v1/systemone` 回答 Noul、Choice 和 Score，每次请求最多 65,536 个输入 token，可用带标签的样本微调；fat 和 chub 还能读取图片
 - [Microsoft-Decision-1.1](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision) - 已在 Microsoft Foundry 正式开放，通过 `/providers/microsoft/v1/systemone` 对文本、JSON 或图片回答 Noul、Choice 和 Score，支持 Microsoft Entra ID 或 API 密钥认证
 - [djev](https://djev.dev) - Maisa 的托管决策 API，支持文本和图片（是/否、choice、score），带在线 playground；API 位于 `api.djev.dev`。通过邀请或恢复密钥访问。开源实现：[Davipar/djev-dev](https://github.com/Davipar/djev-dev)。
 - [Parallel Decisions](https://docs.parallel.ai/decisions/decisions-quickstart) - 托管决策 API，检索实时网页证据并返回带概率和引用来源的类型化答案。也可通过 [OpenRouter 的 Decisions Fast](https://openrouter.ai/parallel/decisions-fast) 调用。
