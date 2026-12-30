@@ -47,6 +47,7 @@
 - [Drex Max v2](https://console.nace.ai/docs/drex/reference/models) - Nace 的托管决策模型，通过 `/v1/systemone` API（模型名 `drex-max-v2` 或 `drex-latest`）对文本、JSON 和图片回答 Choice、Score 和 Noul
 - [Decision Models](https://decisionmodels.io) - 托管的、兼容 Jev 的 `/v1/systemone` API，提供开源权重决策模型，包括 `s1-fast`、`s1-pro` 和自家的 REAX 1.5：可对文本回答 Noul、Choice 和 Score 问题（`s1-vision` 和 `reax-1.5` 另支持一张图片），分 EU 和 Global 两个档位。模型列表与价格：[`/v1/models`](https://api.decisionmodels.io/v1/models)
 - [Inola Decider](https://inola.ai/docs/models/decider/) - 决策模型：一次前向计算返回各答案的概率，无需生成文本，并能识别答案不在输入文本中的情况。提供免费套餐。
+- [Inola Resolver](https://inola.ai/docs/models/resolver/) - 以原文片段回答开放式问题的模型，附字符偏移量和置信度，并给出文本中不包含答案的概率。同一请求中还支持是非、选择和评分问题。提供免费套餐。[基准测试](https://github.com/inola-ai/model-evals/tree/main/models/resolver)
 
 ## 开源模型
 

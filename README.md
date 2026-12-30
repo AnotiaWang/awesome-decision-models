@@ -47,6 +47,7 @@ API-only models, oldest first. Open-weight models that their publishers also hos
 - [Drex Max v2](https://console.nace.ai/docs/drex/reference/models) - Nace's hosted decision model for Choice, Score, and Noul over text, JSON, and images, available through its `/v1/systemone` API as `drex-max-v2` or `drex-latest`
 - [Decision Models](https://decisionmodels.io) - Hosted Jev-compatible `/v1/systemone` API for open-weight decision models, including `s1-fast`, `s1-pro`, and its own REAX 1.5: Noul, Choice, and Score questions over text (`s1-vision` and `reax-1.5` add one image), with an EU tier and a Global tier. Model list and prices: [`/v1/models`](https://api.decisionmodels.io/v1/models)
 - [Inola Decider](https://inola.ai/docs/models/decider/) - Decision model that returns answer probabilities in a single forward pass, without text generation, and detects when the answer is absent from the input text. Free plan.
+- [Inola Resolver](https://inola.ai/docs/models/resolver/) - Model that answers open-ended questions with verbatim text spans, character offsets, and confidence scores, plus the probability that the text does not contain the answer. Supports yes/no, multiple-choice, and scoring questions in the same request. Free plan. [Benchmarks](https://github.com/inola-ai/model-evals/tree/main/models/resolver)
 
 ## Open Models
 
