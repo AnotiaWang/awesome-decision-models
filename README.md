@@ -79,6 +79,7 @@ Open-weight models you can download and run. Scores are as reported by each proj
 - [Saina Helm 2 and Omni](https://github.com/run-saina/saina) - Open-weight 0.8B decision models that score caller-defined answers in one shared forward pass: Helm 2 reads text, Omni adds images and short audio, and the server supports Jev-compatible `/v1/systemone` requests
   
 - [General System One](https://github.com/bigai-nlco/GS1)  - GS1 is a family of fast, uncertainty-aware, open-source decision models developed by BIGAI (Beijing Institute for General Artificial Intelligence). It computes native probability distributions over variable candidate sets for agent routing, verification, extraction, and control. Weights on [Hugging Face](https://huggingface.co/collections/bigai/gs1).
+- [THX-03 Lite](https://huggingface.co/HAL-X-AI/THX-03-Lite) - HAL-X AI's Apache-2.0 decision model for text, images, and PDFs: Choice, Noul, Score, and box questions in, probabilities out, with a self-hosted `/v1/systemone` server. On request, Proof marks the sentences an answer rests on or reports that there is no evidence, and value search returns exact text spans with offsets.
 
 ### Community models
 

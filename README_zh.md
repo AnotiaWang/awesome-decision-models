@@ -79,6 +79,7 @@
 - [Saina Helm 2 and Omni](https://github.com/run-saina/saina) - 开放权重的 0.8B 决策模型，在一次共享前向计算中为调用方定义的答案评分：Helm 2 处理文本，Omni 增加图像和短音频支持，服务端兼容 Jev 的 `/v1/systemone` 请求
 
 - [General System One](https://github.com/bigai-nlco/GS1)  - GS1 是 BIGAI（北京通用人工智能研究院）开发的一系列快速、对不确定性有感知的开源决策模型。它能够在针对可变的候选集合时，计算其上的原生概率分布，用于智能体的路由、验证、信息抽取与控制。模型权重发布在 [Hugging Face](https://huggingface.co/collections/bigai/gs1).
+- [THX-03 Lite](https://huggingface.co/HAL-X-AI/THX-03-Lite) - HAL-X AI 的 Apache-2.0 决策模型，支持文本、图片和 PDF：输入 Choice、Noul、Score 和边界框问题，输出概率，附可自行部署的 `/v1/systemone` 服务端。可选的 Proof 会标出答案所依据的句子，或说明文中没有依据；取值搜索返回原文片段及其位置。
 
 ### 社区模型
 
